@@ -1,0 +1,124 @@
+{
+  "name": "gitlab-watcher",
+  "displayName": "GitLab Watcher",
+  "description": "Watch GitLab repositories for new commits and notify in VS Code",
+  "icon": "icon.png",
+  "version": "1.1.1",
+  "publisher": "trae-ai",
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "gitlabWatcher.checkNow",
+        "title": "GitLab Watcher: 立即检查更新 (Check Now)"
+      },
+      {
+        "command": "gitlabWatcher.setToken",
+        "title": "GitLab Watcher: 配置 Token (Set Token)"
+      },
+      {
+        "command": "gitlabWatcher.addRepository",
+        "title": "GitLab Watcher: 添加监控仓库 (Add Repository)"
+      },
+      {
+        "command": "gitlabWatcher.removeRepository",
+        "title": "GitLab Watcher: 移除监控仓库 (Remove Repository)"
+      },
+      {
+        "command": "gitlabWatcher.setWorkHours",
+        "title": "GitLab Watcher: 设置工作时间 (Set Work Hours)"
+      },
+      {
+        "command": "gitlabWatcher.setPollInterval",
+        "title": "GitLab Watcher: 设置轮询间隔 (Set Poll Interval)"
+      },
+      {
+        "command": "gitlabWatcher.setMaxRecentCommits",
+        "title": "GitLab Watcher: 设置历史记录数量 (Set Max Recent Commits)"
+      }
+    ],
+    "configuration": {
+      "title": "GitLab Watcher",
+      "properties": {
+        "gitlabWatcher.token": {
+          "type": "string",
+          "description": "GitLab Personal Access Token (访问令牌)"
+        },
+        "gitlabWatcher.repositories": {
+          "type": "array",
+          "default": [],
+          "description": "GitLab 仓库 URL 列表 (List of GitLab repository URLs)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "gitlabWatcher.pollInterval": {
+          "type": "number",
+          "default": 60,
+          "minimum": 60,
+          "maximum": 3600,
+          "description": "轮询间隔 (秒) / Polling interval in seconds"
+        },
+        "gitlabWatcher.maxRecentCommits": {
+          "type": "number",
+          "default": 10,
+          "description": "历史提交记录最大展示数量 (1-50) / Max recent commits to show"
+        },
+        "gitlabWatcher.workHours": {
+          "type": "object",
+          "description": "工作时间设置 (24小时制) / Working hours configuration",
+          "properties": {
+            "start": {
+              "type": "string",
+              "pattern": "^([0-1]?[0-9]|2[0-3]):[0-5][0-9]$",
+              "description": "上班时间 (Start Time) - HH:MM"
+            },
+            "end": {
+              "type": "string",
+              "pattern": "^([0-1]?[0-9]|2[0-3]):[0-5][0-9]$",
+              "description": "下班时间 (End Time) - HH:MM"
+            }
+          }
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "npm run compile",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js",
+    "package:vsix": "npx vsce package"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.70.0",
+    "@types/glob": "^7.2.0",
+    "@types/mocha": "^9.1.1",
+    "@types/node": "16.x",
+    "eslint": "^8.18.0",
+    "glob": "^8.0.3",
+    "mocha": "^10.0.0",
+    "typescript": "^4.7.4",
+    "@vscode/test-electron": "^2.1.5"
+  },
+  "dependencies": {
+    "axios": "^1.6.0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/trae-ai/gitlab-watcher.git"
+  }
+}
